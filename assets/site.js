@@ -84,14 +84,28 @@
 
   /* ================= header ================= */
   var hdr = $('#hdr'), bar = $('#progress'), lastY = 0;
+  /* the page height is read when it changes, not on every scroll event */
+  var max = 0;
+  function measurePage() { max = document.documentElement.scrollHeight - innerHeight; }
+  measurePage();
+  addEventListener('resize', measurePage);
+  if ('ResizeObserver' in window) new ResizeObserver(measurePage).observe(document.body);
   function onScroll() {
-    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    var y = window.scrollY;
     hdr.classList.toggle('is-scrolled', y > 20);
     hdr.classList.toggle('is-hidden', y > lastY && y > 500 && !menuOpen);
     lastY = y;
     bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* looping CSS details (pulses, marquee, stripes) rest while their section is off screen */
+  if ('IntersectionObserver' in window) {
+    var restIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-resting', !e.isIntersecting); });
+    }, { rootMargin: '200px 0px' });
+    $$('main > section, .mq, .ftr').forEach(function (el) { restIO.observe(el); });
+  }
 
   var navLinks = $$('.nav a');
   if ('IntersectionObserver' in window) {
@@ -204,21 +218,34 @@
   /* ================= hero chart: hover reads the trajectory ================= */
   var plot = $('.bchart__plot'), line = $('#bc-line'), dot = $('#bc-dot'), tip = $('#bc-tip'), cross = $('#bc-cross');
   var stops = $$('.bc__stop', tip), LEN = line.getTotalLength();
-  function pointAtX(x) {
+  function pointAtXSlow(x) {
     var lo = 0, hi = LEN, p;
     for (var i = 0; i < 22; i++) { var mid = (lo + hi) / 2; p = line.getPointAtLength(mid); if (p.x < x) lo = mid; else hi = mid; }
     return p;
   }
+  /* the curve is sampled once, so following it costs nothing per frame */
+  var CURVE = [];
+  for (var cx = 0; cx <= 400; cx++) CURVE.push(pointAtXSlow(cx).y);
+  function pointAtX(x) {
+    x = Math.max(0, Math.min(400, x));
+    var i = Math.floor(x), f = x - i, y0 = CURVE[i], y1 = CURVE[Math.min(400, i + 1)];
+    return { x: x, y: y0 + (y1 - y0) * f };
+  }
+  /* sizes are read only when they can change, never in the middle of an animation frame */
+  var plotW = plot.offsetWidth, plotH = plot.offsetHeight, tipW = 0, tipH = 0;
+  function measureTip() { tipW = tip.offsetWidth; tipH = tip.offsetHeight; }
+  measureTip();
+  if ('ResizeObserver' in window) new ResizeObserver(function () { plotW = plot.offsetWidth; plotH = plot.offsetHeight; measureTip(); }).observe(plot);
   var curStop = -1, chart = { f: 1 }, chartAuto = null;
   function placeAt(fx) {
     fx = Math.max(0, Math.min(1, fx));
-    var r = plot.getBoundingClientRect(), p = pointAtX(fx * 400);
+    var r = { width: plotW, height: plotH }, p = pointAtX(fx * 400);
     var px = p.x / 400 * r.width, py = p.y / 180 * r.height;
     dot.style.transform = 'translate(' + px + 'px,' + py + 'px)';
     cross.setAttribute('x1', p.x); cross.setAttribute('x2', p.x);
     var s = fx < 1 / 3 ? 0 : fx < 2 / 3 ? 1 : 2;
-    if (s !== curStop) { curStop = s; stops.forEach(function (el, k) { el.classList.toggle('is-on', k === s); }); }
-    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    if (s !== curStop) { curStop = s; stops.forEach(function (el, k) { el.classList.toggle('is-on', k === s); }); measureTip(); }
+    var tw = tipW, th = tipH;
     var tx2 = Math.max(0, Math.min(r.width - tw, px - tw / 2)), ty = py - th - 18;
     if (ty < -10) ty = py + 18;
     tip.style.transform = 'translate(' + tx2 + 'px,' + ty + 'px)';
@@ -231,7 +258,7 @@
     chart.f = (e.clientX - r.left) / r.width; placeAt(chart.f);
   });
   plot.addEventListener('pointerleave', function () { plot.classList.remove('is-hover'); if (chartAuto) chartAuto.play(); });
-  langHooks.push(function () { placeAt(chart.f); });
+  langHooks.push(function () { measureTip(); placeAt(chart.f); });
 
   /* ================= BillQuiry: mini builder ================= */
   var bqTabs = $$('.bqb__tab'), bqScenes = $$('.bqs'), bqCur = 0, bqTimer = null, bqVisible = false;
@@ -446,11 +473,12 @@
   var boardOn = true;
   intro.call(function () { plot.classList.add('is-auto'); if (boardOn) chartAuto.play(0); }, null, 2.4);
   whileVisible($('#board'), function () { boardOn = true; if (intro.progress() === 1 && !plot.classList.contains('is-hover')) chartAuto.play(); }, function () { boardOn = false; chartAuto.pause(); });
-  addEventListener('resize', function () { placeAt(chart.f); });
+  addEventListener('resize', function () { plotW = plot.offsetWidth; plotH = plot.offsetHeight; measureTip(); placeAt(chart.f); });
 
   /* board layers float, and follow the mouse at their own depth */
   var layers = $$('[data-depth]', $('#board'));
-  if (innerWidth > 640) layers.forEach(function (l, k) { gsap.to(l, { yPercent: k ? -8 : -2, duration: 3 + k * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 + k * 0.3 }); });
+  var floats = innerWidth > 640 ? layers.map(function (l, k) { return gsap.to(l, { yPercent: k ? -8 : -2, duration: 3 + k * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 + k * 0.3 }); }) : [];
+  whileVisible($('.hero'), function () { floats.forEach(function (t) { t.resume(); }); }, function () { floats.forEach(function (t) { t.pause(); }); });
   if (fine) {
     var movers = layers.map(function (l) {
       var d = parseFloat(l.getAttribute('data-depth'));
