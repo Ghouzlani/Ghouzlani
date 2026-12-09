@@ -1,0 +1,58 @@
+/* Paper fold: the opening letter and the light/dark page fold.
+   Pure overlay: the page underneath is never transformed. */
+.fold{position:fixed;inset:0;z-index:2147483100;overflow:hidden;cursor:default;-webkit-user-select:none;user-select:none}
+html:not(.fold-intro) #fold-intro{display:none}
+html.fold-intro #fold-intro{animation:foldBail .45s 5s forwards}
+@keyframes foldBail{to{opacity:0;visibility:hidden}}
+
+html.fold-nt *,html.fold-nt *::before,html.fold-nt *::after{transition:none!important}
+
+/* the desk the journal lies on */
+.fold__desk{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 46%,#4b3f31 0%,#2b241c 52%,#15110d 100%)}
+.fold__desk::after{content:"";position:absolute;inset:0;background:var(--paper-grain) 0 0/260px 260px;mix-blend-mode:soft-light;opacity:.9}
+
+.fold__letter{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+.fold__shadow{position:absolute;left:0;right:0;top:33.333%;height:33.334%;opacity:0;
+  box-shadow:0 46px 90px -24px rgba(0,0,0,.7),0 14px 30px -6px rgba(0,0,0,.45)}
+
+/* three panels: top flap, middle, bottom flap */
+.fold__p{position:absolute;left:0;width:100%;transform-style:preserve-3d;will-change:transform}
+.fold__p--top{top:0;height:calc(33.333% + 1px);transform-origin:50% 100%;z-index:3}
+.fold__p--mid{top:33.333%;height:33.334%;z-index:1}
+.fold__p--bot{top:calc(66.667% - 1px);height:calc(33.333% + 1px);transform-origin:50% 0;z-index:2}
+
+.fold__face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background-color:var(--bg);background-image:var(--paper-mottle),var(--paper-grain);background-size:900px 900px,260px 260px}
+[data-theme=dark] .fold__face{background-image:var(--paper-grain);background-size:260px 260px}
+.fold__back{transform:rotateX(180deg)}
+.fold__back::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 100% 140% at 50% 50%,transparent 55%,var(--paper-edge) 100%)}
+.fold__shade{position:absolute;inset:0;background:#1d150b;opacity:0;pointer-events:none;z-index:5}
+.fold__veil{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--paper-grain) 0 0/260px 260px;mix-blend-mode:multiply;opacity:.2}
+[data-theme=dark] .fold__veil{mix-blend-mode:soft-light;opacity:.28}
+
+/* creases left in the paper after it opens */
+.fold__crease{position:absolute;left:0;right:0;height:14px;z-index:6;pointer-events:none;opacity:0}
+.fold__crease--a{top:-7px;background:linear-gradient(180deg,transparent,rgba(70,48,22,.10) 45%,rgba(255,250,240,.28) 52%,rgba(70,48,22,.08) 60%,transparent)}
+.fold__crease--b{bottom:-7px;background:linear-gradient(180deg,transparent,rgba(70,48,22,.10) 45%,rgba(255,250,240,.28) 52%,rgba(70,48,22,.08) 60%,transparent)}
+[data-theme=dark] .fold__crease{filter:invert(1) brightness(.5)}
+
+.fold__p--mid .fold__face{background-position:0 -33.333vh}
+.fold__p--bot .fold__face{background-position:0 -66.667vh}
+
+/* the page snapshot inside each face */
+.fold__page{position:absolute;left:0;pointer-events:none}
+
+/* wax seal on the outside of the letter */
+.fold__seal{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 30%,#b25846 0%,#8a3328 42%,#5c1d15 100%);
+  box-shadow:inset 0 2px 3px rgba(255,220,200,.35),inset 0 -6px 10px rgba(0,0,0,.35),0 0 0 5px rgba(124,45,36,.22),0 6px 14px rgba(0,0,0,.35);
+  font:italic 500 36px/1 var(--serif);color:#F4DDCB;letter-spacing:-.02em;text-shadow:0 -1px 0 rgba(0,0,0,.35)}
+.fold__seal::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(244,221,203,.45)}
+@media (max-width:640px){.fold__seal{width:70px;height:70px;margin:-35px 0 0 -35px;font-size:28px}}
+
+/* intro: first paint shows the folded letter on the desk */
+#fold-intro .fold__letter{transform:scale(.58) rotate(-1.5deg);opacity:0}
+#fold-intro .fold__p--top{transform:perspective(1800px) rotateX(-180deg)}
+#fold-intro .fold__p--bot{transform:perspective(1800px) rotateX(180deg)}
+#fold-intro .fold__shadow{opacity:1}
+@media (prefers-reduced-motion:reduce){#fold-intro{display:none!important}}

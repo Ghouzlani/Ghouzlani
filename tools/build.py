@@ -526,12 +526,14 @@ page = f'''<!doctype html>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/paper.css">
+<link rel="stylesheet" href="assets/fold.css">
 <script>
 (function(){{var d=document.documentElement;try{{var t=localStorage.getItem('hg-theme');if(t)d.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hg-lang');if(l==='fr')d.lang='fr';}}catch(e){{}}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{d.classList.add('anim');setTimeout(function(){{if(!window.__hg)d.classList.remove('anim')}},3000);}}}})();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{d.classList.add('anim');d.classList.add('fold-intro');setTimeout(function(){{if(!window.__hg)d.classList.remove('anim')}},3000);}}}})();
 </script>
 </head>
 <body>
+<div class="fold" id="fold-intro" aria-hidden="true"><div class="fold__desk"></div><div class="fold__letter"><div class="fold__shadow"></div><div class="fold__p fold__p--top"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i><span class="fold__seal">HG</span></div></div><div class="fold__p fold__p--mid"><div class="fold__face fold__front"><i class="fold__shade"></i><i class="fold__crease fold__crease--a"></i><i class="fold__crease fold__crease--b"></i></div></div><div class="fold__p fold__p--bot"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i></div></div></div></div>
 {icons}
 {header}
 <main id="main">
@@ -551,6 +553,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{d.classList.add('an
 <script src="assets/vendor/DrawSVGPlugin.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/i18n.js" defer></script>
+<script src="assets/fold.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
