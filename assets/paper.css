@@ -1,0 +1,49 @@
+/* Paper texture: an old-journal finish laid over the existing design.
+   Visual only. Remove this file and its <link> to return to the clean version. */
+
+:root{
+  --paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 1.25 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --paper-fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .29 0 0 0 0 .16 0 0 0 1.8 -1.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --paper-mottle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .40 0 0 0 0 .20 0 0 0 .9 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --paper-edge:rgba(120,84,38,.16);
+}
+[data-theme=dark]{--paper-edge:rgba(0,0,0,.45)}
+
+/* the page itself: a warm sheet with uneven tone, fine tooth */
+body{background-image:var(--paper-mottle),var(--paper-grain);background-size:900px 900px,260px 260px;background-attachment:fixed}
+
+/* a grain veil over everything, so photos, panels and ink all sit "in" the paper */
+body::after{content:"";position:fixed;inset:-2px;z-index:2147483000;pointer-events:none;
+  background:
+    radial-gradient(ellipse 120% 95% at 50% 50%,transparent 58%,var(--paper-edge) 100%),
+    var(--paper-grain) 0 0/260px 260px,
+    var(--paper-fibre) 0 0/600px 600px;
+  mix-blend-mode:multiply;opacity:.38}
+[data-theme=dark] body::after{mix-blend-mode:soft-light;opacity:.4}
+
+/* cards become separate leaves: their own tooth, toasted edges, a softer lift */
+.pcard,.xc,.sheet,.cred,.school,.skills,.contact,.venture,.flow,.acp__stage,.chapters__stage,.ch,.open{
+  background-image:
+    radial-gradient(ellipse 110% 120% at 50% 40%,transparent 62%,var(--paper-edge) 100%),
+    var(--paper-mottle),var(--paper-grain);
+  background-size:100% 100%,900px 900px,260px 260px}
+.pcard,.xc,.sheet,.cred,.school,.skills,.contact,.venture,.flow{
+  box-shadow:inset 0 0 0 1px rgba(255,250,238,.35),0 1px 0 rgba(90,64,30,.06),0 14px 28px -18px rgba(70,48,20,.35)}
+[data-theme=dark] .pcard,[data-theme=dark] .xc,[data-theme=dark] .sheet,[data-theme=dark] .cred,[data-theme=dark] .school,
+[data-theme=dark] .skills,[data-theme=dark] .contact,[data-theme=dark] .venture,[data-theme=dark] .flow{
+  box-shadow:inset 0 0 0 1px rgba(255,240,210,.04),0 14px 28px -18px rgba(0,0,0,.6)}
+
+/* photographs printed on the page: a touch warmer and flatter */
+main img:not(.ic):not([src$=".svg"]){filter:sepia(.14) contrast(.97) saturate(.92)}
+
+/* ink: hairlines read as pencil rules rather than digital lines */
+hr,.xc__top{border-color:rgba(92,70,40,.22)}
+
+@media (prefers-reduced-transparency:reduce){body::after{opacity:.25}}
+@media print{body::after{display:none}}
+
+/* dark mode: a night-time leather-bound feel, grain only, no stains */
+[data-theme=dark] body{background-image:var(--paper-grain);background-size:260px 260px}
+[data-theme=dark] .pcard,[data-theme=dark] .xc,[data-theme=dark] .sheet,[data-theme=dark] .cred,[data-theme=dark] .school,[data-theme=dark] .skills,
+[data-theme=dark] .contact,[data-theme=dark] .venture,[data-theme=dark] .flow,[data-theme=dark] .acp__stage,[data-theme=dark] .chapters__stage,[data-theme=dark] .ch,[data-theme=dark] .open{
+  background-image:radial-gradient(ellipse 110% 120% at 50% 40%,transparent 62%,var(--paper-edge) 100%),var(--paper-grain);background-size:100% 100%,260px 260px}
