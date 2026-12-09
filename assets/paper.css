@@ -47,3 +47,21 @@ hr,.xc__top{border-color:rgba(92,70,40,.22)}
 [data-theme=dark] .pcard,[data-theme=dark] .xc,[data-theme=dark] .sheet,[data-theme=dark] .cred,[data-theme=dark] .school,[data-theme=dark] .skills,
 [data-theme=dark] .contact,[data-theme=dark] .venture,[data-theme=dark] .flow,[data-theme=dark] .acp__stage,[data-theme=dark] .chapters__stage,[data-theme=dark] .ch,[data-theme=dark] .open{
   background-image:radial-gradient(ellipse 110% 120% at 50% 40%,transparent 62%,var(--paper-edge) 100%),var(--paper-grain);background-size:100% 100%,260px 260px}
+
+/* ---------- legibility: ink that holds up on paper ---------- */
+/* the grain veil stays, but lighter so it no longer greys the letters */
+body::after{opacity:.2}
+[data-theme=dark] body::after{opacity:.28}
+:root{--ink:#14110D;--ink-2:#2B251F;--muted:#4C443A;--line:rgba(28,22,14,.18);--line-2:rgba(28,22,14,.3)}
+[data-theme=dark]{--ink:#F4EEE2;--ink-2:#E2D9C9;--muted:#BDB3A3;--line:rgba(244,238,226,.16);--line-2:rgba(244,238,226,.28)}
+/* big serif titles: from hairline to a firm pen stroke */
+.h2,.hero__title,.bq__title,.open__n,.cred__big,.contact__title{font-weight:400!important}
+.h3,.h4,.h5{font-weight:500}
+/* running text: a touch heavier and darker, like ink soaked into the page */
+body{font-weight:430}
+.lead{font-weight:430}
+.kicker{color:var(--muted);font-weight:500}
+b,strong{font-weight:650}
+/* small labels on cards and chips keep their size but gain weight */
+.bc__when,.chapters__count,.subhead__c,.bfa__crumb,.bfa__upd,.bfa__res,.bfa__chip,.chips span,.flow__k,.flow__step,.cmp__node,
+.rw__d,.sim__p,.skills__tab,.crow__k,.route,.glance__n{font-weight:560!important}
