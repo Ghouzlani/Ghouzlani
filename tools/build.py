@@ -74,8 +74,8 @@ glance = [('Now', 'Aujourd’hui', 'DUT Banking, Finance and Insurance', 'DUT Ba
           ('Building', 'En parallèle', 'BillQuiry LLC', 'BillQuiry LLC', 'Founder · digital studio', 'Fondateur · studio numérique')]
 glance_html = ''.join(f'''<div class="glance__item" data-reveal><span class="glance__n">0{k + 1}</span>{t('p', a, b, 'kicker')}{t('p', c, d, 'glance__t')}{t('p', e, f, 'glance__d')}</div>''' for k, (a, b, c, d, e, f) in enumerate(glance))
 
-focus = [('Finance', 'Finance'), ('Risk &amp; credit', 'Risque et crédit'), ('Data analytics', 'Analyse de données'),
-         ('Digital products', 'Produits numériques'), ('Education', 'Éducation'), ('Entrepreneurship', 'Entrepreneuriat')]
+focus = [('Finance', 'Finance'), ('Teaching', 'Enseignement'), ('Building', 'Création'),
+         ('Entrepreneurship', 'Entrepreneuriat'), ('Digital products', 'Produits numériques'), ('Languages', 'Langues')]
 mq_group = ''.join(f'<span class="mq__w">{s(en, fr)}</span><i aria-hidden="true"></i>' for en, fr in focus)
 
 # the trajectory chart: three stops of the real path, shown as you move along the line
@@ -340,12 +340,9 @@ exp_html = ''.join(f'''<li class="xc" data-i="{k}">
 
 experience = f'''
 <section class="section xsec" id="experience" aria-labelledby="experience-title">
-  <div class="xpin" id="xpin">
-    <div class="wrap xhead">
+  <div class="wrap">
       {shead('III.', 'experience', 'Work experience', 'Expériences', 'Practical exposure to accounting, customer service, digital commerce and financial markets, alongside my studies.', 'Des expériences pratiques en comptabilité, relation client, commerce numérique et marchés financiers, en parallèle de mes études.')}
-      <div class="xnav" aria-hidden="true"><span class="xnav__bar"><span id="x-bar"></span></span><span class="xnav__hint">{s('Scroll', 'Défiler')} →</span></div>
-    </div>
-    <div class="xtrack-wrap"><ol class="xtrack" id="xtrack">{exp_html}</ol></div>
+      <ol class="xgrid" id="xgrid">{exp_html}</ol>
   </div>
 </section>
 '''

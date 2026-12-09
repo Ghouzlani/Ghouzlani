@@ -396,10 +396,6 @@
 
   setLang(root.lang === 'fr' ? 'fr' : 'en', false);
 
-  /* experience strip on small screens: progress follows the swipe */
-  var xWrap = $('.xtrack-wrap'), xBar = $('#x-bar');
-  xWrap.addEventListener('scroll', function () { var m = xWrap.scrollWidth - xWrap.clientWidth; xBar.style.transform = 'scaleX(' + (m > 0 ? xWrap.scrollLeft / m : 0) + ')'; }, { passive: true });
-
   if (!G) return;
   if (reduce) {
     root.classList.remove('anim');
@@ -442,7 +438,7 @@
 
   /* board layers float, and follow the mouse at their own depth */
   var layers = $$('[data-depth]', $('#board'));
-  layers.forEach(function (l, k) { gsap.to(l, { yPercent: k ? -8 : -2, duration: 3 + k * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 + k * 0.3 }); });
+  if (innerWidth > 640) layers.forEach(function (l, k) { gsap.to(l, { yPercent: k ? -8 : -2, duration: 3 + k * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 + k * 0.3 }); });
   if (fine) {
     var movers = layers.map(function (l) {
       var d = parseFloat(l.getAttribute('data-depth'));
@@ -516,27 +512,14 @@
   function teachTick() { tChips.forEach(function (c, k) { c.classList.toggle('is-on', k === tI % tChips.length); }); tI++; tT = setTimeout(teachTick, 1400); }
   whileVisible($('#teach'), function () { clearTimeout(tT); tT = setTimeout(teachTick, 1600); }, function () { clearTimeout(tT); });
 
-  /* ================= experience: horizontal on desktop ================= */
+  /* ================= experience: cards rise in, icons draw ================= */
+  gsap.fromTo('.xc', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '#xgrid', start: 'top 85%', once: true } });
+  if (hasDraw) gsap.from('.xc__ic *', { drawSVG: '0%', duration: 1.4, stagger: 0.03, ease: 'power2.inOut', delay: 0.3, scrollTrigger: { trigger: '#xgrid', start: 'top 85%', once: true } });
   var mm = gsap.matchMedia();
   mm.add('(min-width: 1001px)', function () {
-    var track = $('#xtrack');
-    function dist() { return Math.max(0, track.scrollWidth - innerWidth); }
-    var tw = gsap.to(track, {
-      x: function () { return -dist(); }, ease: 'none',
-      scrollTrigger: {
-        trigger: '#xpin', start: 'top top', end: function () { return '+=' + dist(); },
-        pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: function (s) { xBar.style.transform = 'scaleX(' + s.progress + ')'; }
-      }
-    });
-    $$('.xc', track).forEach(function (c) {
-      gsap.from($('.xc__ic', c), { rotate: -12, scale: 0.7, opacity: 0, duration: 1, ease: 'back.out(1.6)', scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left 95%', once: true } });
-      if (hasDraw) gsap.from($$('.xc__ic *', c), { drawSVG: '0%', duration: 1.4, stagger: 0.08, ease: 'power2.inOut', scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left 95%', once: true } });
-    });
     gsap.fromTo('#schools-line', { scaleX: 0, scaleY: 1 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#schools', start: 'top 85%', end: 'top 45%', scrub: 0.6 } });
   });
   mm.add('(max-width: 1000px)', function () {
-    gsap.fromTo('.xc', { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '#xtrack', start: 'top 88%', once: true } });
     gsap.fromTo('#schools-line', { scaleY: 0, scaleX: 1 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#schools', start: 'top 75%', end: 'bottom 60%', scrub: 0.6 } });
   });
   gsap.fromTo('.school', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '#schools', start: 'top 85%', once: true } });
