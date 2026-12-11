@@ -381,8 +381,13 @@
   }
   function fadeOut(el, ms) {
     var a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' });
+    if (G && el === G.el) G.fade = a;
     return a.finished.catch(noop);
   }
+  /* The fade at the end holds the sheet at opacity 0. It has to be cancelled by hand: once the
+     sheet is out of the page, getAnimations() no longer lists it, and the next switch would run
+     invisibly. */
+  function unfade() { if (G && G.fade) { G.fade.cancel(); G.fade = null; } }
 
   /* ================= getting the page ready while the paper is still a ball =================
      Fonts load, every photograph on the page is fetched and decoded, and the window's load event
@@ -481,7 +486,7 @@
       G.back = rgb(getComputedStyle(document.body).backgroundColor);
       s.seed = Math.random() * 40; s.c = 0; s.rot = 0; s.drop = 0; s.scale = 1; s.mix = 0;
       el.querySelector('.paper__desk').style.display = '';
-      el.getAnimations().forEach(function (a) { a.cancel(); });
+      unfade();
       document.body.appendChild(el);
       size(); draw();
       /* crumple */
@@ -507,6 +512,7 @@
       .then(finish, finish);
     function finish() {
       if (el.parentNode) el.remove();
+      unfade();
       root.classList.remove('paper-nt'); lock(false); busy = false; speed = 1;
     }
   }
