@@ -14,16 +14,16 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%231c1a17%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ede7da%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%2019v26M28%2019v26M13%2032h15M10%2019h6m9%200h6M10%2045h6m9%200h6%22%2F%3E%3Cpath%20d%3D%22M53%2023c-3-4-7-5-10-4-7%201-11%206-11%2013%200%208%205%2013%2012%2013%204%200%207-1%2010-3V32H44%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/paper.css">
-<link rel="stylesheet" href="assets/fold.css">
+<link rel="stylesheet" href="assets/site.css?v=a113e70a80">
+<link rel="stylesheet" href="assets/paper.css?v=4907ca03cd">
+<link rel="stylesheet" href="assets/crumple.css?v=44969db36d">
 <script>
 (function(){var d=document.documentElement;try{var t=localStorage.getItem('hg-theme');if(t)d.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hg-lang');if(l==='fr')d.lang='fr';}catch(e){}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');d.classList.add('fold-intro');setTimeout(function(){if(!window.__hg)d.classList.remove('anim')},3000);}})();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');d.classList.add('paper-intro');setTimeout(function(){if(!window.__hg)d.classList.remove('anim')},3000);}})();
 </script>
 </head>
 <body>
-<div class="fold" id="fold-intro" aria-hidden="true"><div class="fold__desk"></div><div class="fold__letter"><div class="fold__shadow"></div><div class="fold__p fold__p--top"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i><span class="fold__seal">HG</span></div></div><div class="fold__p fold__p--mid"><div class="fold__face fold__front"><i class="fold__shade"></i><i class="fold__crease fold__crease--a"></i><i class="fold__crease fold__crease--b"></i></div></div><div class="fold__p fold__p--bot"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i></div></div></div><div class="fold__load"><i class="fold__bar" id="fold-bar"></i></div></div>
+<div class="paper" id="paper-intro" aria-hidden="true"><div class="paper__desk"></div><div class="paper__load"><i class="paper__bar"></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -345,13 +345,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('ani
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/crumple.js?v=d484b0bc33" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/DrawSVGPlugin.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/i18n.js" defer></script>
-<script src="assets/fold.js" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/i18n.js?v=af0c1f4844" defer></script>
+<script src="assets/site.js?v=b8f34bbfb3" defer></script>
 </body>
 </html>

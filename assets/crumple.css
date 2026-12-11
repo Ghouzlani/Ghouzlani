@@ -1,0 +1,26 @@
+/* Crumpled paper: the opening and the light/dark switch.
+   Pure overlay: the page underneath is never transformed. */
+.paper{position:fixed;inset:0;z-index:2147483100;overflow:hidden;cursor:default;-webkit-user-select:none;user-select:none}
+html:not(.paper-intro) #paper-intro{display:none}
+html.paper-intro #paper-intro{animation:paperBail .45s 5s forwards}
+@keyframes paperBail{to{opacity:0;visibility:hidden}}
+
+html.paper-nt *,html.paper-nt *::before,html.paper-nt *::after{transition:none!important}
+
+/* the desk the paper lies on */
+.paper__desk{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 46%,#4b3f31 0%,#2b241c 52%,#15110d 100%)}
+.paper__desk::after{content:"";position:absolute;inset:0;background:var(--paper-grain) 0 0/260px 260px;mix-blend-mode:soft-light;opacity:.9}
+
+/* the soft shadow the crumpled ball casts on the desk */
+.paper__shadow{position:absolute;left:50%;top:50%;width:46vh;height:12vh;margin:16vh 0 0 -23vh;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));opacity:0;pointer-events:none}
+
+.paper__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* loading line on the desk, shown only while the page is still getting ready */
+.paper__load{position:absolute;left:50%;bottom:max(9vh,48px);width:160px;margin-left:-80px;height:1px;
+  background:rgba(244,221,203,.16);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.paper__load.is-on{opacity:1}
+.paper__bar{display:block;height:100%;background:#E9CDB6;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+
+@media (prefers-reduced-motion:reduce){#paper-intro{display:none!important}}

@@ -67,8 +67,8 @@
       $('meta[name=theme-color]').content = next === 'dark' ? '#13110F' : '#F3EDE2';
       setThemeLabel();
     }
-    /* the page folds into a letter, turns over and opens in the other mode */
-    if (window.HGFold) window.HGFold.theme(apply); else apply();
+    /* the page crumples into a ball, turns over and opens out in the other mode */
+    if (window.HGPaper) window.HGPaper.theme(apply); else apply();
   });
   if (root.dataset.theme === 'dark') $('meta[name=theme-color]').content = '#13110F';
 
@@ -446,7 +446,7 @@
   var heroSplit = splitLines(title);
   gsap.set(title, { visibility: 'visible' });
   var hasDraw = !!window.DrawSVGPlugin;
-  var folded = root.classList.contains('fold-intro');
+  var folded = root.classList.contains('paper-intro');
   var intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: folded ? 0 : 0.15, paused: folded });
   /* with the paper opening, the writing appears once the letter is open */
   if (folded) {
