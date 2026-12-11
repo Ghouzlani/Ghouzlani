@@ -50,6 +50,12 @@ html.fold-nt *,html.fold-nt *::before,html.fold-nt *::after{transition:none!impo
 .fold__seal::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(244,221,203,.45)}
 @media (max-width:640px){.fold__seal{width:70px;height:70px;margin:-35px 0 0 -35px;font-size:28px}}
 
+/* loading line on the desk, shown only while the page is still getting ready */
+.fold__load{position:absolute;left:50%;bottom:max(9vh,48px);width:160px;margin-left:-80px;height:1px;
+  background:rgba(244,221,203,.16);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.fold__load.is-on{opacity:1}
+.fold__bar{display:block;height:100%;background:#E9CDB6;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+
 /* intro: first paint shows the folded letter on the desk */
 #fold-intro .fold__letter{transform:scale(.58) rotate(-1.5deg);opacity:0}
 #fold-intro .fold__p--top{transform:perspective(1800px) rotateX(-180deg)}

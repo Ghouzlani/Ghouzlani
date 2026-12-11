@@ -12,14 +12,9 @@
 /* the page itself: a warm sheet with uneven tone, fine tooth */
 body{background-image:var(--paper-mottle),var(--paper-grain);background-size:900px 900px,260px 260px}
 
-/* a grain veil over everything, so photos, panels and ink all sit "in" the paper */
-body::after{content:"";position:fixed;inset:-2px;z-index:2147483000;pointer-events:none;
-  background:
-    radial-gradient(ellipse 120% 95% at 50% 50%,transparent 58%,var(--paper-edge) 100%),
-    var(--paper-grain) 0 0/260px 260px,
-    var(--paper-fibre) 0 0/600px 600px;
-  mix-blend-mode:multiply;opacity:.38}
-[data-theme=dark] body::after{mix-blend-mode:soft-light;opacity:.4}
+/* No full-screen grain veil: a blended layer over the whole window had to be redrawn on every
+   scroll frame and was the main cause of lag on slower computers. The grain lives in the page and
+   card backgrounds instead, which are painted once. */
 
 /* cards become separate leaves: their own tooth, toasted edges, a softer lift */
 .pcard,.xc,.sheet,.cred,.school,.skills,.contact,.venture,.flow,.acp__stage,.chapters__stage,.ch,.open{
@@ -39,8 +34,6 @@ main img:not(.ic):not([src$=".svg"]){filter:sepia(.14) contrast(.97) saturate(.9
 /* ink: hairlines read as pencil rules rather than digital lines */
 hr,.xc__top{border-color:rgba(92,70,40,.22)}
 
-@media (prefers-reduced-transparency:reduce){body::after{opacity:.25}}
-@media print{body::after{display:none}}
 
 /* dark mode: a night-time leather-bound feel, grain only, no stains */
 [data-theme=dark] body{background-image:var(--paper-grain);background-size:260px 260px}
@@ -49,9 +42,6 @@ hr,.xc__top{border-color:rgba(92,70,40,.22)}
   background-image:radial-gradient(ellipse 110% 120% at 50% 40%,transparent 62%,var(--paper-edge) 100%),var(--paper-grain);background-size:100% 100%,260px 260px}
 
 /* ---------- legibility: ink that holds up on paper ---------- */
-/* the grain veil stays, but lighter so it no longer greys the letters */
-body::after{opacity:.2}
-[data-theme=dark] body::after{opacity:.28}
 :root{--ink:#14110D;--ink-2:#2B251F;--muted:#4C443A;--line:rgba(28,22,14,.18);--line-2:rgba(28,22,14,.3)}
 [data-theme=dark]{--ink:#F4EEE2;--ink-2:#E2D9C9;--muted:#BDB3A3;--line:rgba(244,238,226,.16);--line-2:rgba(244,238,226,.28)}
 /* big serif titles: from hairline to a firm pen stroke */

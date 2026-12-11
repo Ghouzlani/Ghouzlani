@@ -129,6 +129,32 @@
     if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
   }
 
+  /* ---------- getting the page ready while the letter is still folded ----------
+     Fonts load, every photograph on the page is fetched and decoded, and the window's load
+     event fires (styles, scripts, paper textures). Only then does the letter open, so the
+     first scroll never waits on a download or an image decode. Capped, so a slow
+     connection still gets the page. */
+  var READY_CAP = 6500;
+  function noop() {}
+  function frames(n) { return new Promise(function (r) { (function f() { n-- > 0 ? requestAnimationFrame(f) : r(); })(); }); }
+  function prepare(onProgress) {
+    var jobs = [];
+    if (document.fonts && document.fonts.load) {
+      ['400 1em Cormorant', 'italic 400 1em Cormorant', '400 1em Hanken', 'italic 400 1em Hanken'].forEach(function (f) {
+        jobs.push(document.fonts.load(f));
+      });
+    }
+    [].forEach.call(document.querySelectorAll('main img'), function (img) {
+      if (img.loading === 'lazy') img.loading = 'eager';
+      jobs.push(img.decode ? img.decode() : new Promise(function (r) { if (img.complete) r(); else { img.onload = r; img.onerror = r; } }));
+    });
+    jobs.push(new Promise(function (r) { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); }));
+    var n = 0, total = jobs.length;
+    return Promise.all(jobs.map(function (p) {
+      return Promise.resolve(p).catch(noop).then(function () { n++; onProgress(n / total); });
+    })).then(function () { return frames(2); });
+  }
+
   /* ---------- opening: the folded letter on the desk opens into the site ---------- */
   function intro() {
     var ov = document.getElementById('fold-intro');
@@ -141,11 +167,22 @@
     if (!ok) return done();
     ov.style.animation = 'none';
     var letter = q('.fold__letter', ov), top = q('.fold__p--top', ov), bot = q('.fold__p--bot', ov), sh = q('.fold__shadow', ov);
+    var load = q('.fold__load', ov), bar = q('.fold__bar', ov);
+    var isReady = false;
+    var ready = prepare(function (f) { if (bar) bar.style.transform = 'scaleX(' + f + ')'; })
+      .then(function () { isReady = true; });
+    /* the loading line only shows if the wait is long enough to notice */
+    var showLoad = setTimeout(function () { if (!isReady && load) load.classList.add('is-on'); }, 350);
     var skip = function () { ov.getAnimations({ subtree: true }).forEach(function (a) { a.finish(); }); };
     ov.addEventListener('click', skip); ov.addEventListener('keydown', skip);
     lock(true);
     anim(letter, [{ opacity: 0, transform: 'translateY(26px) scale(.58) rotate(-3deg)' }, { opacity: 1, transform: 'scale(.58) rotate(-1.5deg)' }], 560, 80, 'cubic-bezier(.16,1,.3,1)')
-      .then(function () { return wait(180); })
+      .then(function () { return Promise.race([ready, wait(READY_CAP)]); })
+      .then(function () {
+        clearTimeout(showLoad);
+        if (load) anim(load, [{ opacity: getComputedStyle(load).opacity }, { opacity: 0 }], 300, 0, 'ease-out');
+        return wait(180);
+      })
       .then(function () {
         flap(top, -1, true, 760, 0);
         var b = flap(bot, 1, true, 760, 360);

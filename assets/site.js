@@ -104,7 +104,7 @@
     var restIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('is-resting', !e.isIntersecting); });
     }, { rootMargin: '200px 0px' });
-    $$('main > section, .mq, .ftr').forEach(function (el) { restIO.observe(el); });
+    $$('main > section').forEach(function (el) { restIO.observe(el); });
   }
 
   var navLinks = $$('.nav a');
@@ -452,7 +452,7 @@
   if (folded) {
     var playIntro = function () { if (intro.paused()) intro.play(); };
     document.addEventListener('hg:open', playIntro);
-    setTimeout(playIntro, 5200);
+    setTimeout(playIntro, 11500);
   }
   intro.to('.hero__kicker', { opacity: 1, duration: 0.8 }, 0);
   if (heroSplit) intro.from(heroSplit.lines, { yPercent: 110, duration: 1.4, stagger: 0.1, onComplete: function () { heroSplit.revert(); } }, 0.1);
@@ -461,7 +461,6 @@
     .from('#bchart', { y: 60, opacity: 0, rotate: -2, duration: 1.4 }, 0.25)
     .from('#bc-area', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 1.2)
     .from('.venture', { y: 50, opacity: 0, scale: 0.94, duration: 1.2, stagger: 0.12 }, 0.8)
-    .from('#badge', { scale: 0, rotate: -120, duration: 1.3, ease: 'back.out(1.6)' }, 1.2)
     .from('#bc-dot', { scale: 0, duration: 0.6, ease: 'back.out(2)' }, 2)
     .fromTo('.glance', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2 }, 0.9);
   if (hasDraw) intro.fromTo('#bc-line', { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.8, ease: 'power2.inOut' }, 0.6);
@@ -484,17 +483,14 @@
       var d = parseFloat(l.getAttribute('data-depth'));
       return { d: d, x: gsap.quickTo(l, 'x', { duration: 1.2, ease: 'power3.out' }), r: gsap.quickTo(l, 'rotation', { duration: 1.4, ease: 'power3.out' }) };
     });
-    var badgeX = gsap.quickTo('#badge', 'x', { duration: 1.4, ease: 'power3.out' }), badgeY = gsap.quickTo('#badge', 'y', { duration: 1.4, ease: 'power3.out' });
     var hero = $('.hero');
     hero.addEventListener('pointermove', function (e) {
       var nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
       movers.forEach(function (m) { m.x(nx * 26 * m.d); m.r(nx * 1.4 * m.d); });
-      badgeX(-nx * 30); badgeY(-ny * 24);
     });
-    hero.addEventListener('pointerleave', function () { movers.forEach(function (m) { m.x(0); m.r(0); }); badgeX(0); badgeY(0); });
+    hero.addEventListener('pointerleave', function () { movers.forEach(function (m) { m.x(0); m.r(0); }); });
   }
   gsap.to('#board', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('#badge svg', { rotate: '+=200', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
 
   /* section titles rise line by line */
   $$('[data-split]').forEach(function (el) {
@@ -581,11 +577,6 @@
   /* contact */
   gsap.fromTo('.crows li', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.crows', start: 'top 85%', once: true } });
   gsap.fromTo('.goal', { y: 30, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.goals', start: 'top 88%', once: true } });
-
-  /* footer wordmark letters rise */
-  var word = $('#ftr-word');
-  word.innerHTML = word.textContent.split('').map(function (c) { return '<span class="c">' + c + '</span>'; }).join('');
-  gsap.from($$('.c', word), { yPercent: 100, opacity: 0, duration: 1.2, stagger: 0.04, ease: 'expo.out', scrollTrigger: { trigger: word, start: 'top 95%', once: true } });
 
   /* magnetic buttons */
   if (fine) $$('[data-magnetic]').forEach(function (b) {

@@ -161,11 +161,6 @@ em{font-style:italic;color:var(--accent)}
 .venture--bfa .venture__mark{background:var(--tint-1);color:var(--sage)}
 .venture--teach{left:40%;top:87%;width:58%}
 .venture--teach .venture__mark{background:var(--tint-3);color:var(--accent);font-style:italic}
-.badge{position:absolute;right:3%;top:65%;width:116px;height:116px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow);z-index:3}
-.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 30s linear infinite}
-.badge text{font:600 9px var(--sans);letter-spacing:.2em;fill:var(--ink-2)}
-.badge span{font:italic 500 24px var(--serif);color:var(--accent)}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 .glance{margin-top:clamp(40px,6vh,72px);border-top:1px solid var(--line);padding-top:18px}
 .glance__head{margin-bottom:10px}
@@ -176,15 +171,6 @@ em{font-style:italic;color:var(--accent)}
 .glance__n{position:absolute;right:20px;top:18px;font:500 12px var(--sans);letter-spacing:.12em;color:var(--muted)}
 .glance__t{font:500 clamp(24px,2vw,30px)/1.1 var(--serif);margin-top:6px}
 .glance__d{color:var(--muted);font-size:15px;margin-top:6px}
-
-/* marquee */
-.mq{margin-top:clamp(36px,5vw,64px);border-block:1px solid var(--line);overflow:hidden;padding:clamp(18px,2vw,28px) 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.mq__track{display:flex;width:max-content;animation:mq 46s linear infinite}
-.mq:hover .mq__track{animation-play-state:paused}
-.mq__group{display:flex;align-items:center;gap:clamp(20px,2.2vw,36px);padding-right:clamp(20px,2.2vw,36px);font:300 clamp(32px,3.8vw,56px)/1.1 var(--serif);white-space:nowrap}
-.mq__w:nth-of-type(odd){font-style:italic;color:var(--accent)}
-.mq__group i{width:7px;height:7px;border-radius:50%;background:var(--brass);opacity:.7;flex:none}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* sections */
 .section{padding-block:var(--sec)}
@@ -518,10 +504,8 @@ em{font-style:italic;color:var(--accent)}
 .goal__n{font:italic 400 22px var(--serif);color:var(--gold)}
 
 /* footer */
-.ftr{background:var(--panel);color:var(--on-panel-2);padding-bottom:28px;overflow:hidden}
-.ftr__word{font:300 clamp(80px,22.4vw,400px)/.8 var(--serif);letter-spacing:-.045em;color:var(--on-panel);white-space:nowrap;padding-top:clamp(12px,2vw,28px)}
-.ftr__word .c{display:inline-block}
-.ftr__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(24px,3vw,44px);padding-top:22px;border-top:1px solid rgba(238,232,220,.12);font-size:14px}
+.ftr{background:var(--panel);color:var(--on-panel-2);padding-block:28px}
+.ftr__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:14px}
 .ftr__credits a{text-decoration:underline;text-underline-offset:3px}
 .ftr .link{color:var(--on-panel)}
 
@@ -605,7 +589,6 @@ em{font-style:italic;color:var(--accent)}
   .bchart{position:relative;left:auto;top:auto;width:100%;height:250px;margin-bottom:6px}
   .venture,.venture--bq,.venture--bfa,.venture--teach{position:relative;left:auto;top:auto;width:100%;padding:12px 16px 12px 12px;gap:12px;box-shadow:none}
   .venture__mark{width:40px;height:40px;font-size:16px}
-  .badge{display:none}
   .xgrid{grid-template-columns:1fr}
   .xgrid>.xc:last-child{grid-column:auto}
   .xc__top{padding-bottom:14px}
@@ -635,7 +618,6 @@ em{font-style:italic;color:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .mq__track{animation:none}
 }
 [data-theme=dark] .bchart{border:1px solid rgba(238,232,220,.1);background:#1C1916}
 [data-theme=dark] .bq{box-shadow:inset 0 0 0 1px rgba(238,232,220,.08)}

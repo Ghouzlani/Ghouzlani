@@ -74,9 +74,6 @@ glance = [('Now', 'Aujourd’hui', 'DUT Banking, Finance and Insurance', 'DUT Ba
           ('Building', 'En parallèle', 'BillQuiry LLC', 'BillQuiry LLC', 'Founder · digital studio', 'Fondateur · studio numérique')]
 glance_html = ''.join(f'''<div class="glance__item" data-reveal><span class="glance__n">0{k + 1}</span>{t('p', a, b, 'kicker')}{t('p', c, d, 'glance__t')}{t('p', e, f, 'glance__d')}</div>''' for k, (a, b, c, d, e, f) in enumerate(glance))
 
-focus = [('Finance', 'Finance'), ('Teaching', 'Enseignement'), ('Building', 'Création'),
-         ('Entrepreneurship', 'Entrepreneuriat'), ('Digital products', 'Produits numériques'), ('Languages', 'Langues')]
-mq_group = ''.join(f'<span class="mq__w">{s(en, fr)}</span><i aria-hidden="true"></i>' for en, fr in focus)
 
 # the trajectory chart: three stops of the real path, shown as you move along the line
 stops = [('2024 · Casablanca', '2024 · Casablanca', 'Scientific baccalaureate', 'Baccalauréat scientifique'),
@@ -120,10 +117,6 @@ hero = f'''
       <a class="venture venture--bq" href="#p-bq" data-depth="1.3"><span class="venture__mark">BQ</span><span class="venture__txt"><b>BillQuiry LLC</b>{s('Digital studio · Founder', 'Studio numérique · Fondateur')}</span>{ARROW}</a>
       <a class="venture venture--bfa" href="#p-bfa" data-depth="1.8"><span class="venture__mark">S</span><span class="venture__txt"><b>Study BFA</b>{s('Learning platform', 'Plateforme d’apprentissage')}</span>{ARROW}</a>
       <a class="venture venture--teach" href="#p-teach" data-depth="1"><span class="venture__mark">T</span><span class="venture__txt"><b>The Teacher</b>{s('English lessons', 'Cours d’anglais')}</span>{ARROW}</a>
-      <div class="badge" id="badge" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><defs><path id="badge-c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#badge-c">FINANCE · TECHNOLOGY · EDUCATION · </textPath></text></svg>
-        <span>HG</span>
-      </div>
     </div>
   </div>
   <div class="wrap">
@@ -133,7 +126,6 @@ hero = f'''
     </div>
   </div>
 </section>
-<div class="mq" aria-hidden="true"><div class="mq__track"><div class="mq__group">{mq_group}</div><div class="mq__group">{mq_group}</div></div></div>
 '''
 
 
@@ -465,7 +457,6 @@ contact = f'''
 footer = f'''
 <footer class="ftr">
   <div class="wrap">
-    <p class="ftr__word" id="ftr-word" aria-hidden="true">Ghouzlani</p>
     <div class="ftr__row">
       <p>© <span id="year">2026</span> Hamza Ghouzlani · {s('Casablanca, Morocco', 'Casablanca, Maroc')}</p>
       <p class="ftr__credits">{s('Photographs via Wikimedia Commons, CC BY-SA 4.0:', 'Photographies via Wikimedia Commons, CC BY-SA 4.0 :')}
@@ -533,7 +524,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{d.classList.add('an
 </script>
 </head>
 <body>
-<div class="fold" id="fold-intro" aria-hidden="true"><div class="fold__desk"></div><div class="fold__letter"><div class="fold__shadow"></div><div class="fold__p fold__p--top"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i><span class="fold__seal">HG</span></div></div><div class="fold__p fold__p--mid"><div class="fold__face fold__front"><i class="fold__shade"></i><i class="fold__crease fold__crease--a"></i><i class="fold__crease fold__crease--b"></i></div></div><div class="fold__p fold__p--bot"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i></div></div></div></div>
+<div class="fold" id="fold-intro" aria-hidden="true"><div class="fold__desk"></div><div class="fold__letter"><div class="fold__shadow"></div><div class="fold__p fold__p--top"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i><span class="fold__seal">HG</span></div></div><div class="fold__p fold__p--mid"><div class="fold__face fold__front"><i class="fold__shade"></i><i class="fold__crease fold__crease--a"></i><i class="fold__crease fold__crease--b"></i></div></div><div class="fold__p fold__p--bot"><div class="fold__face fold__front"><i class="fold__shade"></i></div><div class="fold__face fold__back"><i class="fold__shade"></i></div></div></div><div class="fold__load"><i class="fold__bar" id="fold-bar"></i></div></div>
 {icons}
 {header}
 <main id="main">
