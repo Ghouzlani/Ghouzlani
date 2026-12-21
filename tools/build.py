@@ -37,7 +37,17 @@ def attr(name, en, fr):
 
 
 EMAIL = 'mailto:Hamza@ghouzlani.com'
+WHATSAPP = '212644351240'
 EXT = ' target="_blank" rel="noopener"'
+
+
+def work(id_, url):
+    """Marks a block as a project: clicking it opens the popup, hovering shows the preview."""
+    return f'data-work="{id_}" data-url="{url}"'
+
+
+def see(en='See the work', fr='Voir le projet'):
+    return f'<button type="button" class="lnk" aria-haspopup="dialog">{s(en, fr)}</button>'
 
 
 def section(id_, num, en, fr, body):
@@ -97,39 +107,39 @@ acad = [
     ('Grossiste Al Baraka', 'Grossiste Al Baraka', 'AI course · in progress', 'Cours d’IA · en cours',
      'Prototype to run a fictional wholesaler: orders, VAT, invoicing, payments and a sales dashboard.',
      'Prototype de gestion d’un grossiste fictif : commandes, TVA, facturation, paiements et tableau de bord.',
-     f'<a class="lnk" href="https://studybfa.org/test/demo.html"{EXT}>{s("Live demo", "Démo")}</a>'),
+     see(), work('albaraka', 'https://studybfa.org/test/demo.html')),
     ('Sports club management', 'Management des clubs sportifs', 'Final-year project · in progress', 'Projet de fin d’études · en cours',
      'Legal, accounting and tax frameworks of Moroccan clubs, compared with France, England and Spain.',
-     'Cadres juridique, comptable et fiscal des clubs marocains, comparés à la France, l’Angleterre et l’Espagne.', ''),
+     'Cadres juridique, comptable et fiscal des clubs marocains, comparés à la France, l’Angleterre et l’Espagne.', '', ''),
     ('Rosewood Hotel crisis simulation', 'Simulation de crise Rosewood Hotel', 'Second year · in English', 'Deuxième année · en anglais',
      'Running a hotel through an Ebola outbreak during AFCON, across five departments.',
      'Gérer un hôtel pendant la CAN face à une épidémie d’Ebola, avec cinq directions.',
-     f'<button type="button" class="lnk" id="deck-open" aria-haspopup="dialog">{s("View slides", "Voir les slides")}</button>'),
+     see('View slides', 'Voir les slides'), 'data-work="rosewood"'),
     ('Business management simulation', 'Simulation de gestion d’entreprise', 'First year', 'Première année',
      'Running a fictional company over five periods, from product to performance review.',
-     'Diriger une entreprise fictive sur cinq périodes, du produit à l’évaluation des résultats.', ''),
+     'Diriger une entreprise fictive sur cinq périodes, du produit à l’évaluation des résultats.', '', ''),
 ]
-acad_html = ''.join(f'''<li class="row">{t('p', w1, w2, 'row__k')}<div>{t('h4', t1, t2, 'h4')}{t('p', b1, b2)}</div><div class="row__act">{act}</div></li>''' for t1, t2, w1, w2, b1, b2, act in acad)
+acad_html = ''.join(f'''<li class="row" {data}>{t('p', w1, w2, 'row__k')}<div>{t('h4', t1, t2, 'h4')}{t('p', b1, b2)}</div><div class="row__act">{act}</div></li>''' for t1, t2, w1, w2, b1, b2, act, data in acad)
 
 projects_body = f'''
-    <article class="lead-story">
+    <article class="lead-story" {work('billquiry', 'https://billquiry.com')}>
       {t('p', 'Founder · main company', 'Fondateur · entreprise principale', 'kicker')}
       <h3 class="lead-story__t">BillQuiry <i>LLC</i></h3>
       {t('p', 'A digital studio that designs and builds landing pages, learning platforms, portfolios and web apps.', 'Un studio numérique qui conçoit des landing pages, plateformes d’apprentissage, portfolios et applications web.', 'lead-story__d')}
-      <a class="lnk" href="https://billquiry.com"{EXT}>billquiry.com</a>
+      {see()}
     </article>
     <div class="cols">
-      <article class="col">
+      <article class="col" {work('studybfa', 'https://studybfa.org')}>
         {t('p', 'Founder & developer', 'Fondateur et développeur', 'kicker')}
         <h3 class="h3">Study BFA</h3>
         {t('p', 'Finance courses made easy to revise: notes, quizzes, flashcards, mind maps and videos.', 'Des cours de finance faciles à réviser : fiches, quiz, flashcards, cartes mentales et vidéos.')}
-        <a class="lnk" href="https://studybfa.org"{EXT}>studybfa.org</a>
+        {see()}
       </article>
-      <article class="col">
+      <article class="col" {work('theteacher', 'https://theteacher.ma')}>
         {t('p', 'Founder & teacher', 'Fondateur et professeur', 'kicker')}
         <h3 class="h3">The Teacher</h3>
         {t('p', 'Private English lessons, online and at home in Casablanca.', 'Cours particuliers d’anglais, en ligne et à domicile à Casablanca.')}
-        <a class="lnk" href="https://theteacher.ma"{EXT}>theteacher.ma</a>
+        {see()}
       </article>
     </div>
     {t('h3', 'Academic projects', 'Projets académiques', 'sub')}
@@ -190,14 +200,21 @@ contact = f'''
     <header class="sec__head"><span class="sec__num" aria-hidden="true">VI</span>{t('h2', 'Contact', 'Contact', 'sec__t', 'id="contact-t"')}</header>
     <div class="contact">
       <div>
-        {t('p', 'Looking for a two-month internship in Casablanca from April 2027, in financial data, risk or credit analysis.', 'Je recherche un stage de deux mois à Casablanca à partir d’avril 2027, en analyse de données financières, risque ou crédit.', 'contact__lead')}
-        {t('p', 'Also happy to talk finance, technology and education.', 'Toujours partant pour parler finance, technologie et éducation.')}
-      </div>
+        {t('p', 'Write to me about finance, technology or education.', 'Écrivez-moi pour parler finance, technologie ou éducation.', 'contact__lead')}
       <ul class="clist">
         <li><a href="{EMAIL}">{s('Email', 'E-mail', 'clist__k')}<span>Hamza@ghouzlani.com</span></a><button type="button" class="lnk" id="copy-btn" data-copy="Hamza@ghouzlani.com">{s('Copy', 'Copier')}</button></li>
         <li><a href="https://www.linkedin.com/in/hamza-ghouzlani-2449203a3/"{EXT}><span class="clist__k">LinkedIn</span><span>Hamza Ghouzlani</span></a></li>
         <li><a href="tel:+212644351240">{s('Phone', 'Téléphone', 'clist__k')}<span>+212 644 351 240</span></a></li>
       </ul>
+      </div>
+      <form class="coupon" id="form" data-wa="{WHATSAPP}" novalidate>
+        {t('p', 'Send a message', 'Envoyer un message', 'h3')}
+        <div class="field">{t('label', 'Your name', 'Votre nom', '', 'for="f-name"')}<input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field">{t('label', 'Your message', 'Votre message', '', 'for="f-msg"')}<textarea id="f-msg" name="message" rows="4" required></textarea></div>
+        <p class="coupon__err" id="form-err" role="alert"></p>
+        <div class="coupon__send"><button type="submit" class="btn" value="email">{s('Send by email', 'Envoyer par e-mail')}</button><button type="submit" class="btn" value="whatsapp">{s('Send on WhatsApp', 'Envoyer sur WhatsApp')}</button></div>
+        {t('p', 'Opens your email app or WhatsApp with the message ready to send.', 'Ouvre votre messagerie ou WhatsApp avec le message prêt à envoyer.', 'coupon__note')}
+      </form>
     </div>
   </div>
 </section>'''
@@ -215,9 +232,16 @@ footer = f'''
   </div>
 </div></footer>'''
 
+cross = '<button type="button" class="x" data-close %s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>' % attr('aria-label', 'Close', 'Fermer')
 viewer = f'''
+<svg class="defs" aria-hidden="true"><filter id="ink" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="0" result="b" id="ink-b"/><feDisplacementMap in="b" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" id="ink-d"/><feComponentTransfer><feFuncA type="linear" slope="1" intercept="0" id="ink-a"/></feComponentTransfer></filter></svg>
+<figure class="peek" id="peek" aria-hidden="true"><img id="peek-img" alt="" width="560" height="350"></figure>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
+  <div class="sheet__top"><p class="sheet__t" id="sheet-t"></p><a class="lnk" id="sheet-url" href="#"{EXT}>{s('Open the live site', 'Ouvrir le site')}</a>{cross}</div>
+  <div class="sheet__body" id="sheet-body" tabindex="0"><img id="sheet-img" alt=""></div>
+</dialog>
 <dialog class="viewer" id="viewer" {attr('aria-label', 'Rosewood Hotel presentation', 'Présentation Rosewood Hotel')}>
-  <div class="viewer__top"><p><span id="viewer-i">1</span> / <span id="viewer-n">11</span></p><button type="button" class="lnk" id="viewer-close">{s('Close', 'Fermer')}</button></div>
+  <div class="viewer__top"><p><span id="viewer-i">1</span> / <span id="viewer-n">11</span></p>{cross}</div>
   <div class="viewer__stage"><img id="viewer-img" alt=""></div>
   <div class="viewer__nav"><button type="button" class="lnk" id="viewer-prev">{s('Previous', 'Précédente')}</button><button type="button" class="lnk" id="viewer-next">{s('Next', 'Suivante')}</button></div>
 </dialog>
@@ -242,9 +266,14 @@ DESC_EN = 'Finance student at EST Casablanca and founder of BillQuiry. Projects,
 DESC_FR = 'Étudiant en finance à l’EST Casablanca et fondateur de BillQuiry. Projets, expériences, formation et contact.'
 FR['__title'] = TITLE_FR
 FR['__desc'] = DESC_FR
+FR['__needs'] = ['Please add your name and a message.', 'Ajoutez votre nom et un message.']
+FR['__subject'] = ['Message from ', 'Message de ']
 FR['__copied'] = ['Email address copied', 'Adresse e-mail copiée']
 
-I18N_JS = '/* French text, generated by tools/build.py */\nwindow.HG_FR = ' + json.dumps(FR, ensure_ascii=False, indent=0) + ';\n'
+WORK = {}
+for f in sorted(os.listdir(os.path.join(ROOT, 'assets', 'work'))):
+    WORK[f[:-5]] = v('assets/work/' + f)
+I18N_JS = '/* French text, generated by tools/build.py */\nwindow.HG_FR = ' + json.dumps(FR, ensure_ascii=False, indent=0) + ';\nwindow.HG_WORK = ' + json.dumps(WORK, indent=0) + ';\n'
 I18N_V = hashlib.sha1(I18N_JS.encode()).hexdigest()[:10]
 
 page = f'''<!doctype html>
